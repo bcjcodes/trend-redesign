@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$TREND — Tokenizing Social Commerce</title>
+<meta name="description" content="$TREND on Ethereum lets holders commit tokens to shoppable videos, products and creators on Trend App and share in the revenue they generate.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<meta name="theme-color" content="#0d0d0d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="$TREND — Tokenizing Social Commerce">
+<meta property="og:description" content="Commit $TREND to shoppable videos, products and creators on Trend App and share in the revenue they generate.">
+<meta property="og:image" content="https://trend-redesign.netlify.app/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="$TREND — Tokenizing Social Commerce">
+<meta name="twitter:description" content="Commit $TREND to shoppable videos, products and creators on Trend App and share in the revenue they generate.">
+<meta name="twitter:image" content="https://trend-redesign.netlify.app/images/share.jpg">
+<style>
+  :root{
+    --bg:#0d0d0d; --panel:#141414; --line:rgba(255,255,255,.09);
+    --text:#ffffff; --muted:#a3a3a3; --blue:#188bff; --cyan:#188bff; --pink:#188bff;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  /* ambient background */
+  .glow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .glow i{position:absolute;border-radius:50%;filter:blur(110px);opacity:.45}
+  .glow i:nth-child(1){width:520px;height:520px;background:#188bff;top:-200px;left:-140px;opacity:.35}
+  .glow i:nth-child(2){width:460px;height:460px;background:#188bff;top:120px;right:-160px;opacity:.22}
+  .glow i:nth-child(3){width:380px;height:380px;background:#188bff;bottom:-220px;left:38%;opacity:.14}
+  .grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 70%);opacity:.5}
+
+  header.hero{position:relative;min-height:100vh;display:flex;flex-direction:column}
+  nav{position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:26px 0}
+  .logo{font-weight:800;font-size:26px;letter-spacing:.04em}
+  .logo b{color:var(--blue)}
+  .logo img{display:block;height:26px;width:auto}
+  nav>.logo{margin-right:28px;flex:none}
+  .foot .logo img{height:30px}
+  .links{display:flex;gap:30px;color:var(--muted);font-size:14.5px}
+  .links a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:1px solid transparent}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:#188bff;color:#fff;box-shadow:0 10px 36px -8px rgba(24,139,255,.7)}
+  .btn.primary:hover{background:#3a9dff}
+  .btn.ghost{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.04);backdrop-filter:blur(8px)}
+  .btn.ghost:hover{background:rgba(255,255,255,.09)}
+  nav .btn{padding:10px 20px;font-size:14px}
+
+  .hero-body{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:30px 0 50px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);color:var(--muted);font-size:13px;margin-bottom:26px}
+  .eyebrow span{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+  h1{font-size:clamp(40px,6vw,72px);line-height:1.04;letter-spacing:-.025em;font-weight:800}
+  h1 em{font-style:normal;color:var(--blue)}
+  .sub{margin:24px 0 36px;max-width:520px;color:var(--muted);font-size:18px}
+  .cta{display:flex;flex-wrap:wrap;gap:14px}
+
+  .contract{margin-top:34px;display:inline-flex;align-items:center;gap:12px;padding:10px 12px 10px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);max-width:100%}
+  .contract small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+  .contract code{font:13px/1 Consolas,monospace;color:#cfd6ea;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .contract button{background:rgba(255,255,255,.08);color:var(--text);border:0;border-radius:9px;padding:8px 14px;font:600 12px inherit;cursor:pointer}
+  .contract button:hover{background:rgba(255,255,255,.16)}
+
+  /* phone */
+  .stage{position:relative;display:grid;place-items:center;min-height:560px}
+  .phone{position:relative;width:290px;height:560px;border-radius:44px;padding:11px;background:linear-gradient(160deg,#2a2e42,#0c0e17);border:1px solid rgba(255,255,255,.16);box-shadow:0 50px 100px -30px rgba(0,0,0,.9),0 0 90px -20px rgba(59,140,255,.5);transform:rotate(-4deg);animation:float 7s ease-in-out infinite}
+  @keyframes float{50%{transform:rotate(-4deg) translateY(-14px)}}
+  .screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:
+    radial-gradient(circle at 30% 20%,#188bff 0,transparent 50%),
+    linear-gradient(160deg,#0f2a4a,#0d0d0d)}
+  .screen img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:0;transition:opacity 1s ease}
+  .screen img.photo.on{opacity:1}
+  .screen .person{display:none;position:absolute;left:50%;bottom:-6%;transform:translateX(-50%);width:62%;aspect-ratio:1/1.5;border-radius:50% 50% 0 0/38% 38% 0 0;background:linear-gradient(180deg,#3a3a3a,#1c1c1c);opacity:.95}
+  .screen .person::before{content:"";position:absolute;left:50%;top:-34%;transform:translateX(-50%);width:62%;aspect-ratio:1;border-radius:50%;background:linear-gradient(180deg,#4a4a4a,#2a2a2a)}
+  .screen .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 55%,rgba(0,0,0,.75))}
+  .live{position:absolute;top:18px;left:18px;display:flex;gap:6px;align-items:center;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700}
+  .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff3b5c;animation:blink 1.4s infinite}
+  @keyframes blink{50%{opacity:.2}}
+  .rail{position:absolute;right:14px;bottom:130px;display:grid;gap:18px;text-align:center;font-size:11px}
+  .rail div{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);display:grid;place-items:center;font-size:17px}
+  .rail{gap:6px;text-align:center}
+  .rail small{font-weight:700;font-size:12px;margin:-2px 0 8px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .rail .like{background:rgba(255,45,85,.22);color:#ff2d55;font-size:20px;transition:transform .12s}
+  .rail .like.tap{transform:scale(1.28)}
+  .hearts{position:absolute;right:14px;bottom:250px;width:42px;height:0;pointer-events:none;z-index:2}
+  .hearts span{position:absolute;bottom:0;left:50%;color:#ff2d55;font-size:var(--s,18px);opacity:0;animation:rise var(--d,2.4s) ease-out forwards;filter:drop-shadow(0 2px 6px rgba(255,45,85,.55))}
+  @keyframes rise{
+    0%{opacity:0;transform:translate(-50%,0) scale(.4)}
+    12%{opacity:1}
+    100%{opacity:0;transform:translate(calc(-50% + var(--x,0px)),-230px) scale(1.1) rotate(var(--r,0deg))}
+  }
+  .product{position:absolute;left:14px;right:14px;bottom:16px;display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:rgba(14,16,25,.72);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12)}
+  .product .thumb{width:46px;height:46px;border-radius:12px;background:var(--blue);display:grid;place-items:center;font-size:24px;flex:none}
+  .product>div:nth-child(2){min-width:0}
+  .product .thumb{position:relative}.product .thumb img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+  .product .thumb img.ctn{object-fit:contain;background:#fff;padding:5px}
+  .product b,.product span{transition:opacity .4s}
+  .product.swap b,.product.swap span,.product.swap .thumb{opacity:0}
+  .product b{display:block;font-size:13.5px}
+  .product span{font-size:12px;color:var(--muted)}
+  .product .shop{margin-left:auto;background:#fff;color:#07080d;font-weight:700;font-size:12px;padding:8px 14px;border-radius:999px}
+
+  .chip{position:absolute;padding:12px 16px;border-radius:16px;background:rgba(14,16,25,.78);backdrop-filter:blur(12px);border:1px solid var(--line);font-size:13px;box-shadow:0 20px 50px -20px #000;animation:float2 6s ease-in-out infinite}
+  .chip b{display:block;font-size:12px;color:var(--muted);font-weight:500}
+  .chip{z-index:3}
+  .chip.a{top:70px;left:-10px}
+  .chip.b{bottom:90px;right:-20px;animation-delay:-3s}
+  @keyframes float2{50%{transform:translateY(-10px)}}
+
+  /* facts strip */
+  .facts{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:20px;background:rgba(14,16,25,.7);backdrop-filter:blur(14px);margin-bottom:40px;overflow:hidden}
+  .fact{padding:24px 26px;border-right:1px solid var(--line)}
+  .fact:last-child{border:0}
+  .fact b{display:block;font-size:26px;letter-spacing:-.01em}
+  .fact span{color:var(--muted);font-size:13.5px}
+
+  /* NFT section */
+  .nft{position:relative;padding:90px 0 110px;border-top:1px solid var(--line)}
+  .nft h2{font-size:clamp(32px,4.5vw,52px);line-height:1.1;letter-spacing:-.02em;margin-bottom:16px}
+  .nft h2 em{font-style:normal;color:var(--blue)}
+  .lead{color:var(--muted);font-size:18px;max-width:640px;margin-bottom:44px}
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
+  .how div{padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
+  .how i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(59,140,255,.18);color:var(--blue);font-style:normal;font-weight:700;font-size:14px;margin-bottom:12px}
+  .how b{display:block;margin-bottom:4px}
+  .how span{color:var(--muted);font-size:14.5px}
+  .tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:28px}
+  .tier{--c:#fff;position:relative;padding:22px 18px 0;border-radius:20px;border:1px solid color-mix(in srgb,var(--c) 35%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 14%,var(--panel)),var(--panel));overflow:hidden;transition:transform .25s}
+  .tier:hover{transform:translateY(-6px)}
+  .tier h3{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--c);margin-bottom:14px}
+  .tier .big{font-size:40px;font-weight:800;line-height:1;letter-spacing:-.02em}
+  .tier span{color:var(--muted);font-size:13px}
+  .tier footer{margin:22px -18px 0;padding:12px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .t1{--c:#188bff}.t2{--c:#4aa5ff}.t3{--c:#7bbfff}.t4{--c:#a9d6ff}.t5{--c:#d4d4d4}
+  .note{margin-bottom:34px;padding:22px 26px;border-radius:20px;border:1px solid rgba(24,139,255,.4);background:rgba(24,139,255,.07)}
+  .note b{color:var(--blue);display:block;margin-bottom:8px}
+  .note ul{padding-left:20px;color:#cfd3e2;font-size:14.5px;display:grid;gap:6px}
+  /* tier upgrade */
+  .tiers{align-items:end}
+  .tier{display:flex;flex-direction:column;padding-bottom:0}
+  .tier .badge{width:46px;height:46px;color:var(--c);margin-bottom:14px}
+  .tier .badge svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--c) 55%,transparent))}
+  .tier .odds{margin-top:auto}
+  .tier .bar{height:5px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:18px;overflow:hidden}
+  .tier .bar i{display:block;height:100%;border-radius:99px;background:var(--c)}
+  .tier footer{margin-top:12px}
+  .t1{min-height:330px;padding-top:28px;box-shadow:0 0 60px -12px rgba(24,139,255,.75),inset 0 0 0 1px rgba(24,139,255,.5)}
+  .t1 .big{font-size:50px}
+  .t1 .badge{width:58px;height:58px}
+  .t1::after{content:"";position:absolute;top:0;bottom:0;width:60%;left:-80%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);animation:shimmer 5s ease-in-out infinite;pointer-events:none}
+  @keyframes shimmer{0%,60%{left:-80%}100%{left:130%}}
+  .t2{min-height:300px}.t3{min-height:272px}.t4{min-height:248px}.t5{min-height:226px}
+  @media(max-width:900px){.tiers{align-items:stretch}.tier{min-height:0!important}.t1{grid-column:1/-1}}
+  .tier .art{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;margin-bottom:16px;border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+  .tier .art.soon{display:grid;place-content:center;justify-items:center;gap:8px;background:radial-gradient(circle at 50% 40%,rgba(24,139,255,.35),#0b1220 70%);color:var(--c)}
+  .tier .art.soon svg{width:64px;height:64px;filter:drop-shadow(0 0 14px rgba(24,139,255,.8))}
+  .tier .art.soon small{color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .t1,.t2,.t3,.t4,.t5{min-height:0}
+  .t1{padding-top:22px;transform:translateY(-14px)}
+  .t1:hover{transform:translateY(-20px)}
+  /* events */
+  .egroup{margin-top:56px}
+  .ehead{max-width:760px;margin-bottom:22px}
+  .ehead .when{display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(24,139,255,.16);color:var(--blue);font-weight:700;font-size:13px;margin-bottom:12px}
+  .ehead h3{font-size:clamp(22px,3vw,30px);letter-spacing:-.01em;margin-bottom:6px}
+  .ehead .where{color:var(--blue);font-weight:600;font-size:14.5px;margin-bottom:8px}
+  .ehead p{color:var(--muted)}
+  .mosaic{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:190px;grid-auto-flow:dense;gap:12px}
+  .mosaic figure{position:relative;margin:0;border-radius:20px;overflow:hidden;background:#0b1220;border:1px solid var(--line)}
+  .mosaic .big{grid-column:span 2;grid-row:span 2}
+  .mosaic .tall{grid-row:span 2}
+  .mosaic img,.mosaic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform .5s}
+  .mosaic img{cursor:zoom-in}
+  .mosaic figure:hover img{transform:scale(1.04)}
+  .mosaic .contain img{object-fit:contain;object-position:center}
+  .mosaic video{object-fit:contain;background:#000}
+  .mosaic.single{grid-template-columns:minmax(0,680px);grid-auto-rows:auto}
+  .mosaic.single figure{aspect-ratio:1200/697}
+  .lightbox{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:rgba(0,0,0,.88);padding:24px;cursor:zoom-out}
+  .lightbox.open{display:grid}
+  .lightbox img{max-width:100%;max-height:100%;border-radius:12px}
+  @media(max-width:700px){
+    .mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+    .mosaic .big{grid-column:span 2;grid-row:span 2}
+  }
+  /* diamond mystery */
+  .tier .art.soon{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,#0f2a52 0,#070c16 72%)}
+  .tier .art.soon .orb{position:absolute;left:50%;top:44%;width:130%;aspect-ratio:1;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,rgba(24,139,255,0),rgba(24,139,255,.45),rgba(160,215,255,.2),rgba(24,139,255,0) 60%);filter:blur(26px);animation:swirl 9s linear infinite}
+  @keyframes swirl{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  .tier .art.soon svg.ghost{position:absolute;left:50%;top:44%;width:78%;height:78%;transform:translate(-50%,-50%);opacity:.22;filter:blur(2.5px) drop-shadow(0 0 18px rgba(24,139,255,.9))}
+  .tier .art.soon .q{position:relative;z-index:1;font-size:76px;font-weight:800;line-height:1;margin-top:-12px;color:#cfe6ff;text-shadow:0 0 24px rgba(24,139,255,.95),0 0 60px rgba(24,139,255,.6);animation:mystery 3.2s ease-in-out infinite}
+  @keyframes mystery{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.06)}}
+  .tier .art.soon small{position:absolute;z-index:1;left:0;right:0;bottom:12px;text-align:center;color:#a9d6ff;letter-spacing:.2em}
+  .tier .art.soon::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 25%,rgba(255,255,255,.9) 0 1px,transparent 2px),radial-gradient(circle at 78% 30%,rgba(255,255,255,.8) 0 1px,transparent 2px),radial-gradient(circle at 65% 72%,rgba(255,255,255,.7) 0 1px,transparent 2px),radial-gradient(circle at 30% 68%,rgba(255,255,255,.6) 0 1px,transparent 2px);animation:twinkle 4s ease-in-out infinite}
+  @keyframes twinkle{50%{opacity:.25}}
+  /* ecosystem + footer */
+  .eco{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+  .eco article{display:flex;flex-direction:column;align-items:flex-start;padding:28px;border:1px solid var(--line);border-radius:20px;background:var(--panel);transition:transform .25s,border-color .25s}
+  .eco article:hover{transform:translateY(-5px);border-color:rgba(24,139,255,.5)}
+  .eco h4{font-size:22px;margin-bottom:10px}
+  .eco p{color:var(--muted);font-size:15px;margin-bottom:24px;flex:1}
+  .eco .btn{padding:11px 24px;font-size:14px}
+  .foot{border-top:1px solid var(--line);padding:64px 0 34px;background:#0a0a0a}
+  .foot-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px}
+  .foot-brand p{color:var(--muted);margin:10px 0 14px;font-size:14.5px;max-width:300px}
+  .foot-brand address{font-style:normal;color:#8b8b8b;font-size:13.5px;line-height:1.7}
+  .foot-col{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:9px;padding:0;z-index:auto}
+  .foot-col h5{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--blue);margin-bottom:6px}
+  .foot-col a{color:#c8c8c8;font-size:14.5px}
+  .foot-col a:hover{color:#fff;text-decoration:underline}
+  .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:48px;padding-top:22px;border-top:1px solid var(--line);color:#8b8b8b;font-size:13px}
+  @media(max-width:900px){.eco{grid-template-columns:1fr}.foot-top{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
+  /* polish: ecosystem cards */
+  .eco{counter-reset:eco}
+  .eco article{position:relative;overflow:hidden;padding:34px 30px 30px;border-radius:20px;background:linear-gradient(180deg,rgba(24,139,255,.09),var(--panel) 55%);box-shadow:0 30px 60px -40px rgba(24,139,255,.55)}
+  .eco article::before{counter-increment:eco;content:"0" counter(eco);display:block;font-size:13px;font-weight:700;letter-spacing:.18em;color:var(--blue);margin-bottom:46px}
+  .eco article::after{content:"";position:absolute;right:-70px;top:-70px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(24,139,255,.35),transparent 65%);opacity:.5;transition:opacity .3s,transform .5s;pointer-events:none}
+  .eco article:hover::after{opacity:1;transform:scale(1.25)}
+  .eco article:hover{box-shadow:0 40px 70px -35px rgba(24,139,255,.8)}
+  .eco h4{font-size:28px;letter-spacing:-.02em}
+  .eco .btn::after{content:"\2192";margin-left:10px;display:inline-block;transition:transform .25s}
+  .eco .btn:hover::after{transform:translateX(4px)}
+  /* polish: events timeline + tiles */
+  #events .egroup{position:relative;padding-left:40px}
+  #events .egroup::before{content:"";position:absolute;left:7px;top:10px;bottom:-56px;width:2px;background:linear-gradient(180deg,var(--blue),rgba(24,139,255,.08))}
+  #events .egroup:last-child::before{bottom:0;background:linear-gradient(180deg,var(--blue),transparent)}
+  #events .ehead{position:relative}
+  #events .ehead::before{content:"";position:absolute;left:-40px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--blue);box-shadow:0 0 0 6px rgba(24,139,255,.15),0 0 24px rgba(24,139,255,.8)}
+  .ehead .when{border:1px solid rgba(24,139,255,.45);letter-spacing:.04em}
+  .mosaic{gap:14px}
+  .mosaic figure{border-radius:20px;box-shadow:0 24px 50px -28px #000;transition:transform .35s,box-shadow .35s,border-color .35s}
+  .mosaic figure::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55)),linear-gradient(135deg,rgba(24,139,255,.18),transparent 45%);opacity:.85;transition:opacity .35s}
+  .mosaic .contain::after{background:none}
+  .mosaic figure:hover{transform:translateY(-4px);border-color:rgba(24,139,255,.6);box-shadow:0 30px 60px -26px rgba(24,139,255,.55)}
+  .mosaic figure:hover::after{opacity:.35}
+  .mosaic figure:hover img{transform:scale(1.07)}
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  @media(max-width:700px){#events .egroup{padding-left:30px}#events .ehead::before{left:-30px}}
+  @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+  /* intro splash */
+  #intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;text-align:center;background:#03070f;transition:opacity .8s ease,visibility .8s,transform .8s;overflow:hidden}
+  #intro.out{opacity:0;visibility:hidden;transform:scale(1.06)}
+  #intro::before{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 40% at 25% 30%,rgba(24,139,255,.55),transparent 70%),radial-gradient(35% 35% at 78% 70%,rgba(24,139,255,.4),transparent 70%),radial-gradient(30% 30% at 60% 15%,rgba(120,190,255,.25),transparent 70%);filter:blur(30px);animation:iaur 14s ease-in-out infinite alternate}
+  #intro::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 50%,#000 10%,transparent 70%)}
+  @keyframes iaur{to{transform:translate3d(4%,-3%,0) scale(1.12) rotate(6deg)}}
+  #intro i{position:absolute;z-index:1;border-radius:24%;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(24,139,255,.08));border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);box-shadow:0 30px 60px -30px rgba(24,139,255,.7);animation:isq 7s ease-in-out infinite}
+  #intro i:nth-child(1){width:90px;height:90px;left:12%;top:20%}
+  #intro i:nth-child(2){width:46px;height:46px;left:78%;top:28%;animation-delay:-2s}
+  #intro i:nth-child(3){width:120px;height:120px;left:70%;top:68%;animation-delay:-4s}
+  #intro i:nth-child(4){width:34px;height:34px;left:24%;top:72%;animation-delay:-1s}
+  #intro i:nth-child(5){width:64px;height:64px;left:50%;top:84%;animation-delay:-3s}
+  @keyframes isq{50%{transform:translateY(-26px) rotate(14deg)}}
+  .intro-in{position:relative;z-index:2;padding:24px}
+  .intro-in img{width:min(340px,70vw);margin-bottom:6vh;opacity:0;filter:drop-shadow(0 0 28px rgba(24,139,255,.55));animation:iup .8s .1s forwards}
+  .intro-in h2{font-size:clamp(44px,9vw,104px);line-height:1;letter-spacing:-.02em;font-weight:800;background:linear-gradient(180deg,#fff 30%,#9fd0ff);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;animation:ipop .8s .6s forwards}
+  .intro-in p.up{font-size:clamp(34px,7vw,80px);font-weight:300;margin-top:10px;opacity:0;animation:iup .8s 1.1s forwards}
+  .intro-in .url{margin-top:7vh;font-size:clamp(16px,2.4vw,24px);letter-spacing:.06em;color:#dbe9ff;opacity:0;animation:iup .8s 1.6s forwards}
+  @keyframes iup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @keyframes ipop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+  .shop{margin-top:5vh;padding:16px 30px;border:0;border-radius:999px;background:var(--blue);color:#fff;font-family:inherit;font-weight:700;font-size:clamp(16px,2.4vw,20px);cursor:pointer;opacity:0;animation:iup .7s 1.9s forwards,ipulse 1.8s 2.6s infinite;box-shadow:0 20px 50px -14px rgba(24,139,255,.9)}
+  @keyframes ipulse{0%,100%{box-shadow:0 20px 50px -14px rgba(24,139,255,.9),0 0 0 0 rgba(24,139,255,.55)}50%{box-shadow:0 20px 50px -14px rgba(24,139,255,.9),0 0 0 18px rgba(24,139,255,0)}}
+  .sold{display:none;flex-direction:column;gap:8px;margin-top:5vh}
+  .sold b{font-size:clamp(36px,7vw,76px);line-height:1;font-weight:800;color:#fff}
+  .sold span{color:#dbe9ff;font-size:clamp(15px,2.2vw,22px)}
+  .intro-in.sold-on h2,.intro-in.sold-on .up,.intro-in.sold-on .url,.intro-in.sold-on .shop{display:none}
+  .intro-in.sold-on .sold{display:flex;animation:ipop .5s forwards}
+  #intro-skip{position:absolute;right:18px;bottom:18px;padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.35);color:#fff;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer}
+  @media(prefers-reduced-motion:reduce){#intro i{animation:none}.intro-in *{animation-duration:.01s!important;animation-delay:0s!important}}
+  /* hero links + scam notice */
+  .hero-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:14px}
+  .hero-links a{color:var(--muted);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.2)}
+  .hero-links a:hover{color:#fff;text-decoration-color:var(--blue)}
+  .scam{padding:0 0 56px}
+  .scam-box{display:flex;gap:20px;align-items:flex-start;padding:26px 28px;border:1px solid rgba(24,139,255,.4);border-radius:20px;background:rgba(24,139,255,.07)}
+  .scam-ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:800;font-size:22px}
+  .scam h3{font-size:20px;margin-bottom:6px}
+  .scam p{color:#cfcfcf;font-size:15px}
+  .scam p a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+  @media(max-width:600px){.scam-box{flex-direction:column;padding:22px}}
+  /* shared section styles */
+  .sec{padding:90px 0 100px;border-top:1px solid var(--line)}
+  .sec.alt{background:radial-gradient(ellipse at 50% 0,rgba(24,139,255,.08),transparent 60%)}
+  .sec h2{font-size:clamp(32px,4.5vw,52px);line-height:1.1;letter-spacing:-.02em;margin-bottom:16px}
+  .sec h2 em{font-style:normal;color:var(--blue)}
+  .sec .how{margin-bottom:0}
+  .sec .note{margin-top:34px;margin-bottom:0}
+  .statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:10px}
+  .statrow div{padding:26px 24px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
+  .statrow b{display:block;font-size:38px;letter-spacing:-.02em;color:var(--blue);line-height:1.1}
+  .statrow span{color:var(--muted);font-size:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chips span{padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:14.5px}
+  .example{margin-top:34px;padding:22px 26px;border-radius:20px;border:1px dashed rgba(255,255,255,.2)}
+  .example small{color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+  .example p{margin-top:6px;color:#d6d6d6}
+  .example b{color:var(--text)}
+  .road{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}
+  .rstage{padding:22px 20px;border:1px solid var(--line);border-radius:20px;background:var(--panel);opacity:.85}
+  .rstage h4{font-size:15px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .rstage h4 em{font-style:normal;font-size:11px;background:var(--blue);color:#fff;padding:3px 9px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
+  .rstage ul{list-style:none;padding:0;display:grid;gap:9px;color:var(--muted);font-size:13.5px}
+  .rstage li{padding-left:16px;position:relative}
+  .rstage li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:#444}
+  .rstage.done li::before{background:var(--blue)}
+  .rstage.now{opacity:1;border-color:rgba(24,139,255,.6);background:linear-gradient(180deg,rgba(24,139,255,.12),var(--panel));box-shadow:0 0 50px -18px rgba(24,139,255,.7)}
+  .rstage.now li::before{background:var(--blue)}
+  .rstage.now ul{color:#d6d6d6}
+  @media(max-width:1000px){.road{grid-template-columns:1fr 1fr}}
+  @media(max-width:700px){.statrow{grid-template-columns:1fr 1fr}.road{grid-template-columns:1fr}}
+  /* FAQ */
+  .faq{padding:90px 0 110px;border-top:1px solid var(--line)}
+  .faq h2{font-size:clamp(32px,4.5vw,52px);line-height:1.1;letter-spacing:-.02em;margin-bottom:16px}
+  .faq h2 em{font-style:normal;color:var(--blue)}
+  .grp{margin:38px 0 14px;font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--blue)}
+  .qa-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .qa-grid article{padding:22px 24px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
+  .qa-grid article.status{border-color:rgba(24,139,255,.45);background:linear-gradient(180deg,rgba(24,139,255,.09),var(--panel))}
+  .qa-grid h4{font-size:16px;margin-bottom:8px}
+  .qa-grid p{color:var(--muted);font-size:14.5px}
+  .qa-grid a{color:var(--blue);font-weight:600}
+  .qa-grid a:hover{text-decoration:underline}
+  .fine{margin-top:34px;color:var(--muted);font-size:13px}
+  @media(max-width:900px){.qa-grid{grid-template-columns:1fr}}
+  @media(max-width:900px){
+    .how{grid-template-columns:1fr}
+    .tiers{grid-template-columns:1fr 1fr}
+  }
+  .burger{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);cursor:pointer;place-items:center;font-size:20px;line-height:1}
+  .nav-right{display:flex;align-items:center;gap:10px}
+  .soc{display:flex;gap:4px;margin-right:6px}
+  .soc a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--muted);transition:color .2s,background .2s,transform .2s}
+  .soc a:hover{color:#fff;background:rgba(24,139,255,.18);transform:translateY(-2px)}
+  .soc svg{width:21px;height:21px;fill:currentColor}
+  .soc a[aria-label="Instagram"] svg{fill:none}
+  nav{gap:16px}
+  .nav-right{margin-left:auto}
+  @media(max-width:700px){nav{gap:8px}.logo img{height:20px}nav>.logo{margin-right:0}.soc{margin-right:0;gap:0}.soc a{width:29px;height:29px}.soc svg{width:18px;height:18px}.nav-right>.btn{display:none}}
+  @media(max-width:900px){
+    .burger{display:grid}
+    .links.open{display:flex;flex-direction:column;gap:0;position:absolute;top:74px;left:0;right:0;z-index:10;padding:8px;border:1px solid var(--line);border-radius:18px;background:rgba(20,20,20,.96);backdrop-filter:blur(14px);box-shadow:0 30px 60px -20px #000}
+    .links.open a{padding:14px 16px;border-radius:12px;font-size:16px;color:var(--text)}
+    .links.open a:hover{background:rgba(255,255,255,.07)}
+  }
+  .hero-body>div{min-width:0}
+  @media(max-width:600px){.chip.b{display:none}.chip.a{top:24px;left:-6px}}
+  .contract code{min-width:0;flex:1}
+  @media(max-width:900px){
+    .hero-body{grid-template-columns:minmax(0,1fr)}
+    .contract{display:flex;width:100%}
+    .contract small{display:none}
+    .cta .btn{flex:1;justify-content:center;white-space:nowrap}
+    nav .btn{padding:9px 16px}
+    .links{display:none}
+    .facts{grid-template-columns:1fr 1fr}
+    .fact:nth-child(2){border-right:0}.fact:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .stage{min-height:600px}
+    .chip.a{left:0}.chip.b{right:0}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+  /* borders: each section gets its own sharp style (no glow) */
+  .statrow div,.how div,.qa-grid article,.rstage,.note,.example,.eco article,.tier,.mosaic figure{box-shadow:none;animation:none;transition:transform .25s,border-color .25s,background .25s}
+  /* curved 3D gallery for event photos */
+  .mosaic.arc{position:relative;display:flex;gap:22px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;grid-auto-rows:auto;padding:44px calc(50% - 140px);perspective:1200px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .mosaic.arc::-webkit-scrollbar{display:none}
+  .mosaic.arc figure{flex:none;width:280px;height:360px;grid-column:auto;grid-row:auto;scroll-snap-align:center;will-change:transform;cursor:pointer;outline:0;transition:none}
+  .mosaic.arc figure:hover{transform:none}
+  .arc-nav{display:flex;justify-content:center;gap:12px;margin-top:6px}
+  .arc-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-size:18px;cursor:pointer;transition:background .2s,border-color .2s}
+  .arc-nav button:hover{background:rgba(24,139,255,.25);border-color:var(--blue)}
+  @media(max-width:700px){.mosaic.arc{padding:36px calc(50% - 110px)}.mosaic.arc figure{width:220px;height:300px}}
+  /* visual breaks between sections */
+  .band{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;background:#0a0a0a}
+  .band .track{display:flex;width:max-content;animation:bandmove 38s linear infinite}
+  .band span{flex:none;font-size:clamp(30px,5vw,56px);font-weight:800;letter-spacing:-.01em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35);padding:0 28px;display:flex;align-items:center}
+  .band span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--blue);margin-left:56px}
+  @keyframes bandmove{to{transform:translateX(-50%)}}
+  .stmt{padding:70px 0;text-align:center;border-top:1px solid var(--line)}
+  .stmt p{font-size:clamp(26px,4.4vw,52px);font-weight:700;letter-spacing:-.02em;color:#9a9a9a;max-width:980px;margin:0 auto;line-height:1.15}
+  .stmt b{color:#fff}
+  @media(prefers-reduced-motion:reduce){.band .track{animation:none}}
+  /* back to top */
+  #totop{position:fixed;right:20px;bottom:20px;z-index:50;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(13,13,13,.85);backdrop-filter:blur(8px);color:#fff;font-size:20px;line-height:1;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s,background .2s,border-color .2s}
+  #totop.show{opacity:1;visibility:visible;transform:none}
+  #totop:hover{background:var(--blue);border-color:var(--blue)}
+  /* each section has its own corner shape */
+  .statrow div{border-radius:0}                    /* tokenomics stats: square blocks */
+  .qa-grid.feat article{border-radius:0 18px 18px 0} /* key features: flag, square on the rule side */
+  .how div{border-radius:30px 30px 4px 4px}        /* why: arch top */
+  .note,.example{border-radius:0}                  /* notes: square, double line */
+  .tier{border-radius:20px}                        /* NFT tiers: soft cards */
+  .rstage{border-radius:4px}                       /* roadmap: crisp */
+  .eco article{border-radius:44px}                 /* ecosystem: capsules */
+  .qa-grid:not(.feat) article{border-radius:6px}   /* FAQ: tight */
+  .mosaic figure{border-radius:18px}               /* photos */
+  .rstage.now{box-shadow:none}
+  .sec.alt{background:none}
+  /* tokenomics stats: heavy blue top bar */
+  .statrow div{background:var(--panel);border:1px solid #2a2a2a;border-top:2px solid rgba(24,139,255,.55)}
+  /* key features: left rule */
+  .qa-grid.feat article{background:var(--panel);border:1px solid #2a2a2a;border-left:2px solid rgba(24,139,255,.55)}
+  /* why these tokenomics: bottom rule */
+  .how div{background:var(--panel);border:1px solid #2a2a2a;border-bottom:2px solid rgba(24,139,255,.55)}
+  /* revenue notes: double line */
+  .note{background:#0e1a2b;border:1px solid rgba(24,139,255,.45)}
+  .example{background:transparent;border:1px dashed rgba(255,255,255,.35)}
+  /* NFT tiers: bold 2px in the tier colour */
+  .tier{border:0}
+  .tier:hover{transform:translateY(-4px)}
+  /* roadmap: done = solid, now = bold blue, later = dashed */
+  .rstage{background:var(--panel);border:1px solid #2f2f2f}
+  .rstage.done{border:1px solid rgba(24,139,255,.55)}
+  .rstage.now{background:linear-gradient(180deg,rgba(24,139,255,.14),var(--panel));border:1px solid var(--blue)}
+  .rstage:not(.done):not(.now){border:1px dashed rgba(255,255,255,.28)}
+  /* events photos: thin frame with an offset outline */
+  .mosaic figure{border:1px solid rgba(255,255,255,.18);outline:1px solid rgba(24,139,255,.55);outline-offset:4px}
+  .mosaic figure:hover{border-color:var(--blue);outline-color:var(--blue);outline-offset:6px;transform:none}
+  /* ecosystem: blue outline that fills on hover */
+  .eco article{background:var(--panel);border:1px solid rgba(24,139,255,.45)}
+  .eco article:hover{background:rgba(24,139,255,.1);border-color:var(--blue);transform:translateY(-4px)}
+  .eco article::after{display:none}
+  /* FAQ cards: plain white-grey rule with a blue underline */
+  .qa-grid:not(.feat) article{background:var(--panel);border:1px solid #2a2a2a;border-bottom:1px solid rgba(24,139,255,.55)}</style>
+</head>
+<body>
+<div id="intro" role="dialog" aria-label="Welcome">
+  <i></i><i></i><i></i><i></i><i></i>
+  <div class="intro-in">
+    <img src="images/logo.png" alt="TREND">
+    <h2>NEW VIDEO</h2>
+    <p class="up">Uploaded</p>
+    <button id="intro-shop" class="shop" type="button">Tap to make it trend <span aria-hidden="true">↗</span></button>  </div>
+  <button id="intro-skip" type="button">Skip</button>
+</div>
+<header class="hero">
+  <div class="glow"><i></i><i></i><i></i><div class="grid"></div></div>
+  <div class="wrap" style="position:relative;z-index:2;display:flex;flex-direction:column;flex:1">
+    <nav>
+      <a class="logo" href="#" aria-label="TREND"><img src="images/logo.png" alt="TREND"></a>
+      <div class="nav-right">
+        <div class="soc" aria-label="Social links">
+          <a href="https://t.me/trendappofficial" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+          <a href="https://twitter.com/Trenddotapp" aria-label="X" title="X"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="https://linkedin.com/trenddotapp" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a href="https://instagram.com/trenddotapp" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.youtube.com/@Trenddotapp" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12z"/></svg></a>
+          <a href="https://facebook.com/trenddotapp" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+          <a href="https://tiktok.com/trenddotapp" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+        </div>
+        <a class="btn primary" href="https://app.uniswap.org/explore/tokens/ethereum/0x48D753bFc1874bbC4b45CF8d8704332E2aa2b80E">Buy $TREND</a>
+      </div>
+    </nav>
+
+    <div class="hero-body">
+      <div>
+        <div class="eyebrow"><span></span> Live on Ethereum</div>
+        <h1>Tokenizing <em>social commerce</em>.</h1>
+        <p class="sub">Commit $TREND to shoppable videos, products and creators, and share in the revenue they generate on Trend App.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://app.uniswap.org/explore/tokens/ethereum/0x48D753bFc1874bbC4b45CF8d8704332E2aa2b80E">Buy on Uniswap →</a>
+          <a class="btn ghost" href="https://token.trend.app/wp-content/uploads/2025/05/TrendAppTokenWhitePaperv2.pdf">Read the whitepaper</a>
+        </div>
+        <div class="contract">
+          <small>Contract</small>
+          <code id="ca">0x48D753bFc1874bbC4b45CF8d8704332E2aa2b80E</code>
+          <button id="copy" type="button">Copy</button>
+        </div>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <div class="chip a"><b>Revenue sources</b>Shoppable video · Tips · Ads</div>
+        <div class="phone">
+          <div class="screen">
+            <img class="photo on" src="images/hero-phone.jpg" alt="">
+            <img class="photo" src="images/hero-phone-2.jpg" alt="">
+            <img class="photo" src="images/hero-phone-3.jpg" alt=""><div class="shade"></div>
+            <div class="live">LIVE SELLING</div>
+            <div class="hearts" id="hearts"></div>
+            <div class="rail"><div class="like" id="like">♥</div><small id="likes">3.2K</small><div>💬</div><div>↗</div></div>
+            <div class="product"><div class="thumb" id="pthumb"><img class="ctn" src="images/headphones.png" alt=""></div><div><b id="pname">Wired headphones</b><span id="pprice">$39</span></div><div class="shop">Shop</div></div>
+          </div>
+        </div>
+        <div class="chip b"><b>Commit to assets</b>Monthly reward cycle</div>
+      </div>
+    </div>
+
+  </div>
+</header>
+<section class="sec" id="tokenomics">
+  <div class="wrap">
+    <div class="eyebrow"><span></span> Tokenomics</div>
+    <h2>Built to <em>reward participation</em></h2>
+    <p class="lead">$TREND on Ethereum, released May 13, 2025. Committing tokens to platform assets is how holders earn a share of the revenue those assets generate.</p>
+
+    <div class="statrow">
+      <div><b>1B</b><span>Total supply</span></div>
+      <div><b>5%</b><span>Buy tax</span></div>
+      <div><b>5%</b><span>Sell tax</span></div>
+      <div><b>1 year</b><span>Liquidity lock</span></div>
+    </div>
+
+    <h3 class="grp">Key features</h3>
+    <div class="qa-grid feat">
+      <article><h4>Monthly commitment</h4><p>All asset programs (Shoppable Videos, Products, Creator Videos) run on a monthly cycle, so holders can adjust their strategy each month.</p></article>
+      <article><h4>Withdrawal</h4><p>Tokens and rewards are locked until the 5th of the next month, ensuring fairness and stability.</p></article>
+      <article><h4>Transparency</h4><p>Revenue calculations and commitment details will be accessible via token.trend.app, with regular platform performance updates.</p></article>
+      <article><h4>Tokenize any revenue-generating asset</h4><p>Holders choose which platform assets to back, such as a hot product or a shoppable video.</p></article>
+    </div>
+
+    <h3 class="grp">Why these tokenomics</h3>
+    <div class="how">
+      <div><i>1</i><b>Reward participation</b><span>Earn by actively supporting specific platform assets.</span></div>
+      <div><i>2</i><b>Fuel growth</b><span>Commitments drive engagement, content creation and monetization.</span></div>
+      <div><i>3</i><b>Offer flexibility</b><span>Monthly cycles let holders adapt to market and platform trends.</span></div>
+    </div>
+
+    <div class="note">
+      <b>Know the costs</b>
+      <ul><li>A 5% tax applies to every buy and every sell, so a round trip costs about 10% before any price move.</li></ul>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div class="track"><span>Shoppable videos</span><span>Products</span><span>Creator videos</span><span>Live selling</span><span>Shoppable videos</span><span>Products</span><span>Creator videos</span><span>Live selling</span></div></div>
+<section class="sec alt" id="revenue">
+  <div class="wrap">
+    <div class="eyebrow"><span></span> Revenue share</div>
+    <h2>Tokenizing <em>social commerce</em></h2>
+    <p class="lead">Holders commit $TREND to specific revenue-generating assets on Trend App and receive a proportional share of the revenue those assets earn.</p>
+
+    <h3 class="grp">How it works</h3>
+    <div class="how">
+      <div><i>1</i><b>Commit tokens</b><span>Pick shoppable videos, products, creator videos or live selling, and commit $TREND for the one-month period. Renew automatically or withdraw.</span></div>
+      <div><i>2</i><b>Revenue is shared</b><span>At month end, each holder gets a share based on their tokens relative to the total pool on that asset.</span></div>
+      <div><i>3</i><b>Withdraw</b><span>Take your tokens and rewards out starting on the 5th of the following month.</span></div>
+    </div>
+
+    <h3 class="grp">What you can tokenize</h3>
+    <div class="chips">
+      <span>Shoppable videos</span><span>Products</span><span>Creator videos</span><span>Live selling</span>
+    </div>
+
+    <h3 class="grp">Where the revenue comes from</h3>
+    <div class="chips">
+      <span>E-commerce fees</span><span>Peer-to-peer fees</span><span>View ads</span><span>Click fees</span><span>Creator tip fees</span><span>Affiliate fees</span>
+    </div>
+
+    <div class="example">
+      <small>Illustration only</small>
+      <p>If a tokenized asset generates <b>$100,000</b> in revenue and you commit <b>1%</b> of the tokens in its pool, you would receive 1% of the shared revenue, for example <b>$1,000</b>, depending on the revenue-sharing percentage.</p>
+    </div>
+
+    <div class="note">
+      <b>Current status and what to check</b>
+      <ul>
+        <li>Rewards are paid in ETH, not in TREND tokens.</li>
+        <li>Tokenizing has started. We are working on the tech to place your TREND token on an asset, and we will announce it on Telegram and X when it is ready.</li>
+        <li>The $100,000 example is an illustration, not a projection.</li>
+        <li>Only use the dApp and pools found on the official website.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="stmt"><div class="wrap"><p>One collection. <b>1,000 NFTs.</b> <b>320M shares.</b> Five tiers.</p></div></div>
+<section class="nft" id="nft">
+  <div class="wrap">
+    <div class="eyebrow"><span></span> Company ownership</div>
+    <h2>NFT shares in <em>Trend App Inc</em></h2>
+    <p class="lead">A limited collection of 1,000 NFTs, each tied to a number of shares in the company behind the token. Proceeds go to marketing and technology.</p>
+
+    <div class="how">
+      <div><i>1</i><b>Mint blind</b><span>Every NFT mints with placeholder art. Nobody knows their tier at purchase.</span></div>
+      <div><i>2</i><b>Collection sells out</b><span>The tier reveal is a randomized event that happens once the collection is sold out.</span></div>
+      <div><i>3</i><b>Tier revealed</b><span>Your NFT shows which of five tiers you hold, and its share count.</span></div>
+    </div>
+
+    <div class="tiers">
+      <div class="tier t1"><div class="art soon" aria-label="Diamond tier artwork not revealed yet"><span class="orb" aria-hidden="true"></span><svg class="ghost" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 41 18 24 43 7 18Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 18h34M17 18 24 5l7 13M17 18l7 25 7-25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="q" aria-hidden="true">?</span><small>Not revealed yet</small></div><h3>Diamond</h3><p class="big">5M</p><span>shares each</span><div class="odds"><div class="bar" aria-hidden="true"><i style="width:3%"></i></div><footer>2 NFTs · 0.2%</footer></div></div>
+      <div class="tier t2"><img class="art" src="images/tier-legendary.jpg" alt="Legendary tier artwork, shares NFT" loading="lazy"><h3>Legendary</h3><p class="big">2.5M</p><span>shares each</span><div class="odds"><div class="bar" aria-hidden="true"><i style="width:6%"></i></div><footer>10 NFTs · 1%</footer></div></div>
+      <div class="tier t3"><img class="art" src="images/tier-epic.jpg" alt="Epic tier artwork, shares NFT" loading="lazy"><h3>Epic</h3><p class="big">1M</p><span>shares each</span><div class="odds"><div class="bar" aria-hidden="true"><i style="width:12%"></i></div><footer>62 NFTs · 6.2%</footer></div></div>
+      <div class="tier t4"><img class="art" src="images/tier-rare.jpg" alt="Rare tier artwork, shares NFT" loading="lazy"><h3>Rare</h3><p class="big">500K</p><span>shares each</span><div class="odds"><div class="bar" aria-hidden="true"><i style="width:20%"></i></div><footer>126 NFTs · 12.6%</footer></div></div>
+      <div class="tier t5"><img class="art" src="images/tier-common.jpg" alt="Common tier artwork, shares NFT" loading="lazy"><h3>Common</h3><p class="big">200K</p><span>shares each</span><div class="odds"><div class="bar" aria-hidden="true"><i style="width:80%"></i></div><footer>800 NFTs · 80%</footer></div></div>
+    </div>
+
+    <div class="note">
+      <b>Read before you mint</b>
+      <ul>
+        <li>The tier is random. About 80% of NFTs are Common, so a Common (200K shares) is the most likely result.</li>
+        <li>Buy 2 NFTs and you are in for at least 200K shares.</li>
+        <li>320M shares are distributed in total across the collection.</li>
+        <li>This is not financial advice. Do your own research and confirm the official collection link below.</li>
+      </ul>
+    </div>
+
+    <a class="btn primary" href="https://opensea.io/collection/trendapp">View the official collection on OpenSea →</a>
+  </div>
+</section>
+<section class="sec" id="roadmap">
+  <div class="wrap">
+    <div class="eyebrow"><span></span> Roadmap</div>
+    <h2>Where we are: <em>Stage 4</em></h2>
+    <p class="lead">We are currently in Stage 4: platform marketing and further development.</p>
+
+    <div class="road">
+      <div class="rstage done"><h4>Stage 1</h4><ul><li>Design the architecture and database</li><li>Create whitepaper</li><li>Build the video and e-commerce platform</li><li>Launch project and token</li><li>Improve the web version</li><li>Move and launch on Amazon AWS</li></ul></div>
+      <div class="rstage done"><h4>Stage 2</h4><ul><li>Crypto e-commerce, peer-to-peer and tip payments</li><li>Crypto subscriptions and invoices</li><li>Create Trend wallet</li><li>Onboard and sell creators and brands</li></ul></div>
+      <div class="rstage done"><h4>Stage 3</h4><ul><li>iOS and Android apps in the app stores</li><li>Trade show booths to onboard brands and creators</li><li>Start tokenized revenue asset tracking</li><li>Sell advertising space and marketplace ads</li><li>Bridge page traffic and the Trend Setter Show</li><li>Keep improving the site for users and fixing bugs</li></ul></div>
+      <div class="rstage now"><h4>Stage 4 <em>Current</em></h4><ul><li>Nodes for each support network</li><li>AI algorithm for the whole platform</li><li>Live streaming and live selling</li><li>Group chat, video upload and sharing</li><li>TREND Spaces for audio and visual chat</li><li>VideoAI to turn static catalogs into selling videos</li><li>Get social commerce running in the US, then the world</li></ul></div>
+      <div class="rstage"><h4>Stage 5</h4><ul><li>Continue to market and grow the platform</li><li>Expand to all industrialized regions</li><li>Raise money to keep growing and/or take the company public</li><li>Achieve blue chip status</li></ul></div>
+    </div>
+    <p class="fine">Later stages are goals, not guarantees.</p>
+  </div>
+</section>
+
+<section class="sec alt" id="events">
+  <div class="wrap">
+    <div class="eyebrow"><span></span> Events</div>
+    <h2>Meet us <em>in person</em></h2>
+    <p class="lead">Joel Otterstrom is out at events, meetings and trade shows. Here is where he has been and where he is heading next.</p>
+    <!-- To add an event: copy one <div class="egroup"> block, then change the date, title, place, text and photos.
+         Photos go in images/events/. In .mosaic, class "big" = large tile, "tall" = tall tile, "contain" = show whole image. Newest first. -->
+
+    <div class="egroup">
+      <header class="ehead">
+        <span class="when">Nov 19, 2026</span>
+        <h3>Digital Marketing &amp; AI Summit 2026</h3>
+        <div class="where">UC San Diego Park &amp; Market, East Village, San Diego, CA</div>
+        <p>Presented by SD Networking Professional Events. Joel Otterstrom, Founder of TREND, joined the speaker lineup alongside marketing and AI leaders, and the TREND TV booth met visitors all evening.</p>
+      </header>
+      <div class="mosaic arc">
+        <figure class="big contain"><img src="images/events/summit-flyer.jpg" alt="Flyer for the Digital Marketing &amp; AI Summit 2026 in San Diego, featuring Joel Otterstrom, Founder of TREND" loading="lazy"></figure>
+        <figure class="tall"><img src="images/events/booth-joel.jpg" alt="Joel Otterstrom standing at the TREND TV booth" loading="lazy"></figure>
+        <figure class="tall"><video controls playsinline preload="metadata" poster="images/events/booth-poster.jpg" src="images/events/booth-walkthrough.mp4" aria-label="Short walkthrough of the TREND booth and venue"></video></figure>
+        <figure class="tall"><img src="images/events/booth-visitors.jpg" alt="Joel Otterstrom talking with visitors at the booth" loading="lazy"></figure>
+        <figure class="tall"><img src="images/events/selfie-joel.jpg" alt="Selfie with Joel Otterstrom, CEO, at the booth" loading="lazy"></figure>
+      </div>
+    </div>
+
+    <div class="egroup">
+      <header class="ehead">
+        <span class="when">Aug 25, 2026</span>
+        <h3>Ecom Elevated Fall: VIP Networking Dinner</h3>
+        <div class="where">Eight Settlers Lounge, 44 Exchange Pl, Salt Lake City, UT</div>
+        <p>A VIP networking dinner hosted by TREND TV Ads for Ecom Elevated attendees. Seats filled up and the event was overbooked.</p>
+      </header>
+      <div class="mosaic arc">
+        <figure class="big"><img src="images/events/dinner-speaking.jpg" alt="Joel Otterstrom speaking to guests at the networking dinner" loading="lazy"></figure>
+        <figure class="tall"><img src="images/events/dinner-banner.jpg" alt="Joel Otterstrom standing next to the TREND TV banner" loading="lazy"></figure>
+        <figure><img src="images/events/dinner-table.jpg" alt="Guests chatting over dinner" loading="lazy"></figure>
+        <figure><img src="images/events/dinner-buffet.jpg" alt="Joel Otterstrom at the buffet" loading="lazy"></figure>
+        <figure><img src="images/events/dinner-hosts.jpg" alt="Joel Otterstrom with a guest near the entrance" loading="lazy"></figure>
+        <figure><img src="images/events/dinner-chat.jpg" alt="Two hosts in I Started the Trend shirts" loading="lazy"></figure>
+        <figure><img src="images/events/dinner-group.jpg" alt="Selfie with the TREND team at the TREND TV banner" loading="lazy"></figure>
+        <figure><img src="images/events/dinner-shirt.jpg" alt="Joel Otterstrom wearing the TREND app QR code shirt" loading="lazy"></figure>
+      </div>
+    </div>
+
+    <div class="egroup">
+      <header class="ehead">
+        <span class="when">Jul 2025</span>
+        <h3>Panas en Utah Podcast</h3>
+        <div class="where">Panas en Utah Podcast studio, We Are Latinos! Tu Radio Web</div>
+        <p>Joel Otterstrom appeared on the Panas en Utah Podcast to talk about TREND.</p>
+      </header>
+      <div class="mosaic arc">
+        <figure class="tall"><img src="images/events/podcast-joel.jpg" style="object-position:center 62%" alt="Joel Otterstrom in the Panas en Utah Podcast studio wearing an I Started the Trend shirt" loading="lazy"></figure>
+        <figure class="tall"><img src="images/events/podcast-selfie.jpg" alt="Selfie of Joel Otterstrom with a podcast guest in the studio" loading="lazy"></figure>
+        <figure class="tall"><img src="images/events/podcast-studio.jpg" alt="The Panas en Utah Podcast studio with lights and a neon We Are Latinos sign" loading="lazy"></figure>
+      </div>
+    </div>
+
+    <div class="egroup">
+      <header class="ehead">
+        <span class="when">Aug 29, 2024</span>
+        <h3>First TV appearance: ABC4 Good Things Utah</h3>
+        <div class="where">ABC4 Good Things Utah</div>
+        <p>Joel Otterstrom introduced TREND, a new social media app, to the public in a TV segment. It was the first of several appearances.</p>
+      </header>
+      <div class="mosaic single">
+        <figure><img src="images/events/tv-abc4.jpg" alt="Joel Otterstrom on ABC4 Good Things Utah, in a segment titled New Social Media App" loading="lazy"></figure>
+      </div>
+    </div>
+
+    <div class="egroup">
+      <header class="ehead">
+        <h3>More moments</h3>
+      </header>
+      <div class="mosaic arc">
+        <figure class="tall"><img src="images/events/moments-red-carpet.jpg" alt="Joel Otterstrom and a TREND team member on the red carpet at The Malibu Mixer as sponsors" loading="lazy"></figure>
+        <figure class="tall"><img src="images/events/moments-selfie-1.jpg" alt="Selfie of Joel Otterstrom with an event attendee" loading="lazy"></figure>
+        <figure class="tall"><img src="images/events/moments-selfie-2.jpg" alt="Selfie of Joel Otterstrom with another attendee at a creator event" loading="lazy"></figure>
+        <figure class="tall"><img src="images/events/moments-street.jpg" alt="A TREND supporter in an I Started the Trend shirt holding a creator badge" loading="lazy"></figure>
+        <figure class="tall"><img src="images/events/moments-arch.jpg" alt="Selfie of Joel Otterstrom with a friend under a rainbow arch with a 20 balloon" loading="lazy"></figure>
+        <figure class="tall"><img src="images/events/moments-group.jpg" alt="Joel Otterstrom with three creators at a convention" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="ecosystem">
+  <div class="wrap">
+    <div class="eyebrow"><span></span> Ecosystem</div>
+    <h2>Find your way to <em>participate</em></h2>
+    <p class="lead">Explore our ecosystem and find your way to participate.</p>
+    <div class="eco">
+      <article>
+        <h4>App</h4>
+        <p>Enjoy the experience of our new platform and dive into the world of trendy short videos.</p>
+        <a class="btn primary" href="https://trend.app/downloads">Join</a>
+      </article>
+      <article>
+        <h4>Brands</h4>
+        <p>Your brand can benefit from Trend App by uploading your products and connecting them to shoppable videos. Also providing you with more brand awareness.</p>
+        <a class="btn primary" href="https://brands.trend.app/">Learn more</a>
+      </article>
+      <article>
+        <h4>Creators</h4>
+        <p>Learn more about how you as a creator can monetize your content and become a part of Trend App.</p>
+        <a class="btn primary" href="https://sellers.trend.app/">Explore</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2><em>FAQ</em></h2>
+
+    <h3 class="grp">Rewards</h3>
+    <div class="qa-grid">
+      <article><h4>How will the revenue share be paid?</h4><p>The revshare will be how many tokens you commit in the DAPP to whats in the revshare pool It will be paid out in ETH.</p></article>
+      <article><h4>Will the revenue share be paid in TREND tokens?</h4><p>No, it will be paid in a supporting token on the ethereum blockchain.</p></article>
+      <article><h4>How many TREND tokens will I need to qualify for the revenue share?</h4><p>Its however many TREND tokens you add to the revenue share pool. No minimum or maximum required.</p></article>
+      <article><h4>Is revenue share based on max supply?</h4><p>No, it’s based on the number of qualifying tokens and wallets in the pool to revenue. No minimum of TREND tokens are needed to be part of the Tokenizing of Revenue Generating Assets.</p></article>
+    </div>
+
+    <h3 class="grp">Participating</h3>
+    <div class="qa-grid">
+      <article><h4>Do I need to stake my tokens to participate in the revenue share?</h4><p>No but you will commit those on a monthly basis if you want to earn on the revenue generating assets. Creator Videos, Shoppable Videos, Products, and Live Selling pools of your choice.</p></article>
+      <article><h4>Do I have to connect to a dApp to get my revenue share?</h4><p>Yes, however only use the DAPP and pools found on this web site.</p></article>
+      <article class="status"><h4>When does tokenizing rev share start?</h4><p>Tokenizing Revenue Generating Assets has started. We are working on the tech to place your TREND token on an asset and will be announced in our TG / X account when ready.</p></article>
+      <article><h4>Will creators be paid in TREND?</h4><p>No, they can be paid in native token or fiat using any of our off-ramp methods or in regular fiat methods.</p></article>
+    </div>
+
+    <h3 class="grp">Team &amp; contract</h3>
+    <div class="qa-grid">
+      <article><h4>Is the dev doxxed?</h4><p>Yes, his name is Joel Otterstrom and you can learn more about him through his <a href="https://www.linkedin.com/in/joelotterstrom/">LinkedIn</a></p></article>
+      <article class="status"><h4>Is the contract renounced?</h4><p>No, the contract is controlled by a team of seasoned business professionals and this is a long-term project with multi-billion dollar revenue projections.</p></article>
+    </div>
+
+    <h3 class="grp">Platform</h3>
+    <div class="qa-grid">
+      <article><h4>Will there be a dark mode to the platform?</h4><p>Yes. A new consistent on-brand look is coming in Stage 3. This is now live.</p></article>
+      <article><h4>Will there be an Android or iOS version?</h4><p>Yes, the App can be found in both the Google Play and the Apple App stores. Or on this link <a href="https://trend.app/downloads">https://trend.app/downloads</a></p></article>
+    </div>
+
+    <p class="fine">This is not financial advice. Always verify the contract address and only use official links.</p>
+  </div>
+</section>
+<section class="scam" id="scams">
+  <div class="wrap">
+    <div class="scam-box">
+      <div class="scam-ic" aria-hidden="true">!</div>
+      <div>
+        <h3>Beware of scams</h3>
+        <p>Only use the links on this page and our official channels. We will never ask for your seed phrase or private keys. Questions? Email <a href="mailto:support@trend.app">support@trend.app</a> or join <a href="https://t.me/trendappofficial">t.me/trendappofficial</a>. All official channels are listed at <a href="https://linktr.ee/trenddotapp">linktr.ee/trenddotapp</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<button id="totop" type="button" aria-label="Back to top">↑</button>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="#" aria-label="TREND"><img src="images/logo.png" alt="TREND"></a>
+        <p>Social commerce and video sharing, tokenized.</p>
+        <address>Trend App Inc<br>2755 E Cottonwood Pkwy #450<br>Salt Lake City, UT 84121</address>
+      </div>
+      <nav class="foot-col" aria-label="Resources">
+        <h5>Resources</h5>
+        <a href="#events">Events</a>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="https://trend.app/downloads">App</a>
+        <a href="https://brands.trend.app/">Brands</a>
+        <a href="https://sellers.trend.app/">Creators</a>
+        <a href="mailto:support@trend.app">support@trend.app</a>
+        <a href="https://token.trend.app/wp-content/uploads/2025/05/TrendAppTokenWhitePaperv2.pdf">Whitepaper</a>
+        <a href="https://investors.trend.app/wp-content/uploads/2026/09/TRENDPLATFORMv2.pdf">Platform &amp; investors</a>
+      </nav>
+      <nav class="foot-col" aria-label="Token">
+        <h5>Token</h5>
+        <a href="https://app.uniswap.org/explore/tokens/ethereum/0x48D753bFc1874bbC4b45CF8d8704332E2aa2b80E">Buy on Uniswap</a>
+        <a href="https://www.dextools.io/app/en/token/trendapp?t=1747150087048">DexTools chart</a>
+        <a href="https://dexscreener.com/ethereum/0xab7829234d63771dc15d9d9f4b56425d0b7b35ee">DexScreener chart</a>
+      </nav>
+      <nav class="foot-col" aria-label="Follow us">
+        <h5>Follow us</h5>
+        <a href="https://t.me/trendappofficial">Telegram</a>
+        <a href="https://twitter.com/Trenddotapp">X</a>
+        <a href="https://linkedin.com/trenddotapp">LinkedIn</a>
+        <a href="https://instagram.com/trenddotapp">Instagram</a>
+        <a href="https://www.youtube.com/@Trenddotapp">YouTube</a>
+        <a href="https://facebook.com/trenddotapp">Facebook</a>
+        <a href="https://tiktok.com/trenddotapp">TikTok</a>
+        <a href="https://linktr.ee/trenddotapp">All links</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Trend App Inc™ All Rights Reserved</span>
+      <span>Not financial advice. Verify the contract address and only use official links.</span>
+    </div>
+  </div>
+</footer>
+<script>
+  (function(){
+    const imgs=[...document.querySelectorAll('.screen img.photo')];
+    let n=0;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const items=[['<img class="ctn" src="images/headphones.png" alt="">','Wired headphones','$39'],['<img src="images/hoodie.webp" alt="">','Hoodie','$59'],['<img src="images/cap.webp" alt="">','Cap','$29']];
+    const card=document.querySelector('.product'),pt=document.getElementById('pthumb'),pn=document.getElementById('pname'),pp=document.getElementById('pprice');
+    setInterval(()=>{imgs[n].classList.remove('on');n=(n+1)%imgs.length;imgs[n].classList.add('on');
+      card.classList.add('swap');
+      setTimeout(()=>{const it=items[n%items.length];pt.innerHTML=it[0];pn.textContent=it[1];pp.textContent=it[2];card.classList.remove('swap');},400);
+    },3500);
+  })();
+  (function(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const box=document.getElementById('hearts'),like=document.getElementById('like'),out=document.getElementById('likes');
+    const photos=[...document.querySelectorAll('.screen img.photo')];
+    const counts=[3200,12400,8100];
+    const cur=()=>Math.max(0,photos.findIndex(i=>i.classList.contains('on')));
+    const fmt=n=>n>=1000?(n/1000).toFixed(1)+'K':String(n);
+    function tap(){
+      const burst=1+Math.floor(Math.random()*3);
+      for(let k=0;k<burst;k++){
+        const h=document.createElement('span');
+        h.textContent='♥';
+        h.style.setProperty('--x',(Math.random()*70-35)+'px');
+        h.style.setProperty('--r',(Math.random()*50-25)+'deg');
+        h.style.setProperty('--s',(14+Math.random()*14)+'px');
+        h.style.setProperty('--d',(1.8+Math.random()*1.2)+'s');
+        h.style.animationDelay=(k*90)+'ms';
+        box.appendChild(h);
+        setTimeout(()=>h.remove(),3400);
+      }
+      counts[cur()]+=burst*(1+Math.floor(Math.random()*4));
+      out.textContent=fmt(counts[cur()]);
+      like.classList.add('tap');setTimeout(()=>like.classList.remove('tap'),120);
+      setTimeout(tap,250+Math.random()*550);
+    }
+    photos.forEach(i=>new MutationObserver(()=>{out.textContent=fmt(counts[cur()])}).observe(i,{attributes:true,attributeFilter:['class']}));
+    tap();
+  })();
+  (function(){
+    const box=document.createElement('div');box.className='lightbox';box.innerHTML='<img alt="">';document.body.appendChild(box);
+    const big=box.querySelector('img');
+    document.querySelectorAll('.mosaic img').forEach(i=>i.addEventListener('click',()=>{big.src=i.currentSrc||i.src;big.alt=i.alt;box.classList.add('open')}));
+    const close=()=>box.classList.remove('open');
+    box.addEventListener('click',close);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  })();
+  document.getElementById('copy').addEventListener('click',e=>{
+    navigator.clipboard.writeText(document.getElementById('ca').textContent);
+    e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy',1500);
+  });
+  /* intro splash */
+  (function(){
+    const el=document.getElementById('intro');if(!el)return;
+    let seen=false;try{seen=sessionStorage.getItem('introSeen')==='1'}catch(e){}
+    if(seen){el.remove();return}
+    document.documentElement.style.overflow='hidden';
+    const done=()=>{if(el.classList.contains('out'))return;el.classList.add('out');document.documentElement.style.overflow='';try{sessionStorage.setItem('introSeen','1')}catch(e){}setTimeout(()=>el.remove(),800)};
+    document.getElementById('intro-skip').addEventListener('click',done);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')done()});
+    const shop=document.getElementById('intro-shop'),inner=el.querySelector('.intro-in');
+    shop.addEventListener('click',done);
+  })();
+  /* back to top */
+  (function(){
+    const b=document.getElementById('totop');if(!b)return;
+    const on=()=>b.classList.toggle('show',scrollY>700);
+    addEventListener('scroll',on,{passive:true});on();
+    b.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+  })();
+  /* curved gallery */
+  (function(){
+    document.querySelectorAll('.mosaic.arc').forEach(box=>{
+      const figs=[...box.children].filter(el=>el.tagName==='FIGURE');
+      const centre=f=>f.offsetLeft+f.offsetWidth/2-box.clientWidth/2;
+      let tick=false;
+      const update=()=>{
+        tick=false;
+        const mid=box.scrollLeft+box.clientWidth/2,half=box.clientWidth/2;
+        figs.forEach(f=>{
+          const d=(f.offsetLeft+f.offsetWidth/2-mid)/half,c=Math.max(-1.4,Math.min(1.4,d)),a=Math.abs(c);
+          f.style.transform='translateZ('+(-a*170)+'px) rotateY('+(-c*34)+'deg) scale('+(1-a*.1)+')';
+          f.style.opacity=String(1-a*.28);
+          f.dataset.d=a.toFixed(2);
+        });
+      };
+      box.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});
+      addEventListener('resize',update);
+      box.addEventListener('click',e=>{
+        const f=e.target.closest('figure');
+        if(f&&parseFloat(f.dataset.d)>.3){e.stopPropagation();box.scrollTo({left:centre(f),behavior:'smooth'})}
+      },true);
+      const nav=document.createElement('div');nav.className='arc-nav';
+      const mk=(t,l,dir)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-label',l);
+        b.addEventListener('click',()=>box.scrollBy({left:dir*(figs[0].offsetWidth+22),behavior:'smooth'}));return b};
+      nav.append(mk('←','Previous photo',-1),mk('→','Next photo',1));
+      box.after(nav);
+      update();
+      box.scrollLeft=Math.max(0,centre(figs[Math.floor(figs.length/2)]));
+      update();
+    });
+  })();
+  /* scroll reveal */
+  (function(){
+    if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    const els=document.querySelectorAll('.eco article,.mosaic:not(.arc) figure,.egroup .ehead');
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+    els.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+  })();
+</script>
+</body>
+</html>
