@@ -425,7 +425,40 @@
   .eco article:hover{background:rgba(24,139,255,.1);border-color:var(--blue);transform:translateY(-4px)}
   .eco article::after{display:none}
   /* FAQ cards: plain white-grey rule with a blue underline */
-  .qa-grid:not(.feat) article{background:var(--panel);border:1px solid #2a2a2a;border-bottom:1px solid rgba(24,139,255,.55)}</style>
+  .qa-grid:not(.feat) article{background:var(--panel);border:1px solid #2a2a2a;border-bottom:1px solid rgba(24,139,255,.55)}
+  /* ---- scroll motion layer ---- */
+  .scrollbar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:60;background:var(--blue);box-shadow:0 0 12px var(--blue);transform:scaleX(var(--sp,0));transform-origin:left;pointer-events:none}
+  .glow{transform:translate3d(0,calc(var(--hy,0)*140px),0)}
+  .stage{transform:translate3d(0,calc(var(--hy,0)*-70px),0)}
+  .hero-body>div:first-child{opacity:calc(1 - var(--hy,0)*.7);transform:translate3d(0,calc(var(--hy,0)*40px),0)}
+  .sr.sr{opacity:0;transform:translate3d(0,28px,0);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0ms)}
+  .sr.sr.sr-in{opacity:1;transform:none}
+  .js-road .rstage{transition:opacity .7s ease,transform .7s cubic-bezier(.16,1,.3,1),border-color .25s,background .25s}
+  .js-road .rstage:not(.lit){opacity:.28;transform:translate3d(0,18px,0)}
+  .road{position:relative}
+  @media(min-width:1001px){
+    .js-road .road::before{content:"";position:absolute;left:0;right:0;top:-22px;height:2px;background:rgba(255,255,255,.12)}
+    .js-road .road::after{content:"";position:absolute;left:0;right:0;top:-22px;height:2px;background:var(--blue);box-shadow:0 0 16px var(--blue);transform:scaleX(var(--rp,0));transform-origin:left}
+  }
+  @media(prefers-reduced-motion:reduce){.scrollbar{display:none}.glow,.stage,.hero-body>div:first-child{transform:none;opacity:1}.sr.sr,.js-road .rstage:not(.lit){opacity:1;transform:none;transition:none}}
+
+  /* ---- pinned hero ---- */
+  .scenes{display:none;margin-top:30px;gap:10px;flex-wrap:wrap;align-items:center}
+  .pin .scenes{display:flex}
+  .scenes span{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--muted);transition:color .4s,border-color .4s,background .4s}
+  .scenes span b{font-size:11px;opacity:.7}
+  .scenes span.on{color:#fff;border-color:var(--blue);background:rgba(24,139,255,.16)}
+  .scenes .cue{border:0;padding:8px 4px;transition:opacity .4s}
+  .pin header.hero{min-height:320vh}
+  .pin header.hero>.wrap{position:sticky!important;top:0;height:100vh;flex:none!important}
+  .pin .glow{position:sticky;top:0;height:100vh;inset:auto;margin-bottom:-100vh;transform:none}
+  .pin .stage{transform:scale(calc(1 + var(--pp,0)*.05)) rotate(calc(var(--pp,0)*-3deg))}
+  .pin .hero-body>div:first-child{opacity:1;transform:none}
+  .pin .chip.a{margin-left:calc(var(--pp,0)*-14px)}
+  .pin .chip.b{margin-right:calc(var(--pp,0)*-14px)}
+  .pin .glow i:nth-child(1){transform:translate3d(calc(var(--pp,0)*320px),calc(var(--pp,0)*120px),0)}
+  .pin .glow i:nth-child(2){transform:translate3d(calc(var(--pp,0)*-260px),calc(var(--pp,0)*200px),0)}
+</style>
 </head>
 <body>
 <div id="intro" role="dialog" aria-label="Welcome">
@@ -825,10 +858,10 @@
     if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const items=[['<img class="ctn" src="images/headphones.png" alt="">','Wired headphones','$39'],['<img src="images/hoodie.webp" alt="">','Hoodie','$59'],['<img src="images/cap.webp" alt="">','Cap','$29']];
     const card=document.querySelector('.product'),pt=document.getElementById('pthumb'),pn=document.getElementById('pname'),pp=document.getElementById('pprice');
-    setInterval(()=>{imgs[n].classList.remove('on');n=(n+1)%imgs.length;imgs[n].classList.add('on');
+    const step=()=>{imgs[n].classList.remove('on');n=(n+1)%imgs.length;imgs[n].classList.add('on');
       card.classList.add('swap');
       setTimeout(()=>{const it=items[n%items.length];pt.innerHTML=it[0];pn.textContent=it[1];pp.textContent=it[2];card.classList.remove('swap');},400);
-    },3500);
+    };window.__step=step;setInterval(()=>{if(!window.__pinned)step()},3500);
   })();
   (function(){
     if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -927,6 +960,100 @@
     const els=document.querySelectorAll('.eco article,.mosaic:not(.arc) figure,.egroup .ehead');
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
     els.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+  })();
+  /* scroll motion layer */
+  (function(){
+    const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const root=document.documentElement,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+    if(reduce) return;
+    const bar=document.createElement('div');bar.className='scrollbar';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
+    const hero=document.querySelector('header.hero'),road=document.querySelector('.road'),stages=road?[...road.querySelectorAll('.rstage')]:[];
+    if(road) root.classList.add('js-road');
+    const wide=matchMedia('(min-width:1001px)');
+    let tick=false;
+    function frame(){
+      tick=false;
+      const y=scrollY,vh=innerHeight;
+      root.style.setProperty('--sp',clamp(y/Math.max(1,root.scrollHeight-vh)).toFixed(4));
+      if(hero) root.style.setProperty('--hy',clamp(y/Math.max(1,hero.offsetHeight)).toFixed(4));
+      if(road){
+        const r=road.getBoundingClientRect();
+        const rp=clamp((vh*.85-r.top)/(vh*.45));
+        road.style.setProperty('--rp',rp.toFixed(3));
+        stages.forEach((st,i)=>{
+          const on=wide.matches?rp*stages.length>i+.15:st.getBoundingClientRect().top<vh*.88;
+          st.classList.toggle('lit',on);
+        });
+      }
+    }
+    const req=()=>{if(!tick){tick=true;requestAnimationFrame(frame)}};
+    addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
+
+    // staggered entrances that hand control back to the hover styles when done
+    if('IntersectionObserver' in window){
+      const groups=document.querySelectorAll('.statrow,.how,.qa-grid,.tiers,.eco,.note,.sec h2,.sec .lead,.grp');
+      const io=new IntersectionObserver(es=>es.forEach(e=>{
+        if(!e.isIntersecting) return;
+        const el=e.target;io.unobserve(el);
+        el.classList.add('sr-in');
+        setTimeout(()=>el.classList.remove('sr','sr-in'),1600+parseInt(el.style.getPropertyValue('--d')||0));
+      }),{rootMargin:'0px 0px -8% 0px'});
+      groups.forEach(g=>{
+        const kids=g.matches('.statrow,.how,.qa-grid,.tiers,.eco')?[...g.children]:[g];
+        kids.forEach((k,i)=>{k.classList.add('sr');k.style.setProperty('--d',i*90+'ms');io.observe(k)});
+      });
+    }
+
+    // stat counters
+    const nums=[...document.querySelectorAll('.statrow b')];
+    if('IntersectionObserver' in window&&nums.length){
+      const co=new IntersectionObserver(es=>es.forEach(e=>{
+        if(!e.isIntersecting) return;
+        co.unobserve(e.target);
+        const el=e.target,m=el.textContent.match(/^(\d+(?:\.\d+)?)(.*)$/);
+        if(!m) return;
+        const end=parseFloat(m[1]),suf=m[2],t0=performance.now(),dur=1400;
+        (function step(t){
+          const k=clamp((t-t0)/dur),v=end*(1-Math.pow(1-k,4));
+          el.textContent=(Number.isInteger(end)?Math.round(v):v.toFixed(1))+suf;
+          if(k<1) requestAnimationFrame(step);
+        })(t0);
+      }),{threshold:.6});
+      nums.forEach(n=>co.observe(n));
+    }
+  })();
+
+  /* pinned hero: the phone holds still while scroll swaps what it shows */
+  (function(){
+    const hero=document.querySelector('header.hero'),root=document.documentElement;
+    const can=()=>innerWidth>900&&innerHeight>=560&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+    if(!hero||!window.__step) return;
+    const labels=['Shoppable video','Products','Creator videos'];
+    const host=hero.querySelector('.contract');
+    const sc=document.createElement('div');sc.className='scenes';sc.setAttribute('aria-hidden','true');
+    sc.innerHTML=labels.map((l,i)=>'<span><b>0'+(i+1)+'</b>'+l+'</span>').join('')+'<span class="cue">Scroll ↓</span>';
+    host.after(sc);
+    const chips=[...sc.querySelectorAll('span:not(.cue)')],cue=sc.querySelector('.cue');
+    let at=0,tick=false;
+    function frame(){
+      tick=false;
+      const on=can();
+      root.classList.toggle('pin',on);window.__pinned=on;
+      if(!on){root.style.removeProperty('--pp');return;}
+      const span=Math.max(1,hero.offsetHeight-innerHeight);
+      const pp=Math.min(1,Math.max(0,scrollY/span));
+      root.style.setProperty('--pp',pp.toFixed(4));
+      const idx=Math.min(labels.length-1,Math.floor(pp*labels.length));
+      if(idx!==at){
+        const fwd=(idx-at+labels.length)%labels.length;
+        for(let k=0;k<fwd;k++) window.__step();
+        at=idx;
+      }
+      chips.forEach((c,i)=>c.classList.toggle('on',i===idx));
+      cue.style.opacity=pp>.03?0:1;
+    }
+    const req=()=>{if(!tick){tick=true;requestAnimationFrame(frame)}};
+    addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
   })();
 </script>
 </body>
